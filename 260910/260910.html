@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        h1 {
+            text-align: center;
+        }
+
+        #loginForm {
+            width: 300px;
+            margin: 0 auto;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        #loginForm div {
+            margin-bottom: 10px;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 90%;
+            height: 25px;
+            padding: 5px 10px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+        }
+
+        #loginButton {
+            width: 100%;
+            height: 40px;
+            background-color: black;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+        #loginButton:hover {
+            background-color: #444;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>로그인</h1>
+    <form action="" id="loginForm">
+        <div>
+            아이디: <input type="text" name="userId" placeholder="예시:20261234">
+        </div>
+        <div>
+            비밀번호: <input type="password" name="userPass" placeholder="비밀번호를 입력하시오">
+        </div>
+        <input id="loginButton" type="button" value="로그인">
+    </form>
+
+</body>
+
+</html>
