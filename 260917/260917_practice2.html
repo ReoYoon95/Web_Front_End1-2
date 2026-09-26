@@ -10,9 +10,10 @@
 <body>
     <script>
         let weight = parseInt(prompt("몸무게(숫자)를 입력해주세요 : "));
-        let height = parseInt(prompt("키(숫자)를 입력해주세요 : "));
+        let height = parseInt(prompt("키(숫자 cm)를 입력해주세요 : "));
+        let height_M = height / 100;
 
-        let bmi = weight / height;
+        let bmi = weight / (height_M * height_M);
         document.write("현재 몸무게 : " + weight + "<br>" + "현재 키 : " + height + "<br>");
 
         let state = ""
