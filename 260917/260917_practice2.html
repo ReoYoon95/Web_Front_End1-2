@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let weight = parseInt(prompt("몸무게(숫자)를 입력해주세요 : "));
+        let height = parseInt(prompt("키(숫자)를 입력해주세요 : "));
+
+        let bmi = weight / height;
+        document.write("현재 몸무게 : " + weight + "<br>" + "현재 키 : " + height + "<br>");
+
+        let state = ""
+
+        if (bmi < 18.5) {
+            state = "저체중";
+        }
+
+        else if (bmi >= 18.5 && 23 > bmi) {
+            state = "정상";
+        }
+
+        else if (bmi >= 23 && 25 > bmi) {
+            state = "과체중";
+        }
+
+        else if (bmi >= 25 && 30 > bmi) {
+            state = "경도비만";
+        }
+
+        else if (bmi >= 30) {
+            state = "고도비만";
+        }
+
+        else {
+            alert("잘못된 숫자입니다");
+        }
+
+        document.write("당신은 " + state + "입니다" + "<br>");
+
+    </script>
+
+</body>
+
+</html>

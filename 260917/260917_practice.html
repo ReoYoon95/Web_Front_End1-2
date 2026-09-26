@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let month = parseInt(prompt("월(1~12)을 입력하세요 : "));
+        let season = "";
+
+        switch (true) {
+            case (month >= 3 && 5 >= month):
+                season = "봄";
+                break;
+            case (month >= 6 && 8 >= month):
+                season = "여름";
+                break;
+            case (month >= 9 && 11 >= month):
+                season = "가을";
+                break;
+            case (month >= 12 || (2 >= month && month >= 1)):
+                season = "겨울";
+                break;
+            default:
+                document.write("1~12중 올바른 숫자만 입력해주세요<br>");
+                break;
+        }
+        document.write("지금 계절은 : " + season);
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let grade;
+        let score = parseInt(prompt("점수(0~100)를 입력하시오 : "));
+
+        if (score >= 90) {
+            grade = "A";
+        }
+
+        else if (grade >= 80) {
+            grade = "B";
+        }
+
+        else if (grade >= 70) {
+            grade = "C";
+        }
+
+        else if (grade >= 60) {
+            grade = "D";
+        }
+
+        else {
+            grade = "F";
+        }
+
+        if (grade) {
+            document.write("당신의 등급은 : " + grade + "<br>");
+        }
+        else {
+            document.write("점수를 입력하시오.");
+        }
+
+
+    </script>
+
+</body>
+
+</html>
