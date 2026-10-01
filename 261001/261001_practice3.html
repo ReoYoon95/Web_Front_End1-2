@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        for (let rows = 1; rows <= 5; rows++) { //층
+            for (let cols = 1; cols <= 5; cols++) { //호수
+                if (cols > rows) {
+                    break;
+                }
+                document.write("*");
+            }
+            document.write("<br>");
+        }
+
+        document.write("<hr>");
+
+        for (let rows = 1; rows <= 5; rows++) { //층
+            for (let cols = 1; cols <= 5; cols++) { //호수
+                if (cols <= 5 - rows) {
+                    document.write("&nbsp");
+                }
+                else document.write("*");
+            }
+            document.write("<br>");
+        }
+
+
+
+    </script>
+
+</body>
+
+</html>
