@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+
+        // 1. 배열 선언
+        let fruits = ["바나나", "사과", "오렌지", "포도", "키위"];
+        document.write("<b>원본 배열:</b> " + fruits + "<br><br>");
+
+        // 2. reverse() - 배열 뒤집기
+        let reversedFruits = fruits.slice(); // 원본 유지 위해 복사
+        reversedFruits.reverse();
+        document.write("<b>reverse():</b> " + reversedFruits + "<br><br>");
+
+        // 3. sort() - 알파벳/문자 기준 정렬
+        let sortedFruits = fruits.slice();   // 원본 유지 위해 복사
+        sortedFruits.sort();
+        document.write("<b>sort():</b> " + sortedFruits + "<br><br>");
+
+        // 4. join() - 배열 요소 연결
+        let tropical = ["망고", "파인애플"];
+        let joinedFruits = fruits.join(" | ");
+        document.write("<b>join():</b> " + joinedFruits + "<br><br>");
+
+        // 5. concat() - 배열 합치기
+        let allFruits = fruits.concat(tropical);
+        document.write("<b>concat():</b> " + allFruits + "<br><br>");
+
+        // 6. slice() - 배열 일부 잘라내기
+        let someFruits = fruits.slice(1, 4); // 인덱스 1~3
+        document.write("<b>slice(1, 4):</b> " + someFruits + "<br><br>");
+
+    </script>
+
+</body>
+
+</html>

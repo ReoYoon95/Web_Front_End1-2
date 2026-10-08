@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let plots = [20, 5, 8, 15, 20];
+        document.write(`plots : ${plots} <br>`);
+
+        for (let i = 0; i < 5; i++) {
+            let size = plots[i];
+            while (size > 0) {
+                document.write("*");
+                size--;
+
+            }
+            document.write(`${plots[i]} <br>`)
+        }
+
+        let m = plots.length;
+        //배열의 크기 확인.
+        plots.length = 8
+        //배열의 크기를 늘리면 늘어난 부분에 빈슬롯생성.
+
+    </script>
+
+</body>
+
+</html>
