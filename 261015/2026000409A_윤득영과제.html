@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>동적 회원가입 폼 과제</title>
+    <style>
+        body { font-family: 'Malgun Gothic', sans-serif; padding: 30px; }
+        .form-box { border: 1px solid #ccc; padding: 20px; width: 400px; border-radius: 8px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: inline-block; width: 120px; font-weight: bold; }
+        input { padding: 5px; width: 200px; }
+        .msg { font-size: 12px; margin-left: 125px; margin-top: 5px; height: 15px; }
+        button { 
+            padding: 10px 20px; background-color: #555; color: white; 
+            border: none; border-radius: 4px; cursor: pointer; 
+            margin-left: 125px; margin-top: 10px; transition: 0.2s; 
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-box">
+        <h2>회원가입</h2>
+        
+        <div class="form-group">
+            <label for="userid">아이디:</label>
+            <input type="text" id="userid" placeholder="아이디 입력">
+            <!-- 초기에는 visibility: hidden 으로 숨겨둠 -->
+            <div id="id-msg" class="msg" style="visibility: hidden; color: gray;">
+                아이디는 8자 이상 입력하세요.
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="userpw">비밀번호:</label>
+            <input type="password" id="userpw" placeholder="비밀번호 입력">
+        </div>
+
+        <div class="form-group">
+            <label for="userpw-check">비밀번호 확인:</label>
+            <input type="password" id="userpw-check" placeholder="비밀번호 재입력">
+            <div id="pw-msg" class="msg"></div>
+        </div>
+
+        <button id="submit-btn">가입하기</button>
+    </div>
+
+    <script>
+        // 여기에 자바스크립트 코드를 작성하여 과제를 완성하세요!
+        // 1. 필요한 DOM 객체를 가져옵니다. (document.getElementById 사용)
+        
+        // 2. 각 객체에 요구사항에 맞는 이벤트를 연결합니다. (addEventListener 사용)
+
+    </script>
+
+</body>
+</html>
