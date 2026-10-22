@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h3>장바구니 저장/검색</h3>
+    <hr>
+    품목명 : <input type="text" id="item">
+    개수 : <input type="text" id="count">
+    <button id="save" type="button" onclick="store()">
+        저장
+    </button>
+    <hr>
+    <p>장바구니 목록</p>
+    <div id="wishlist"></div>
+
+    <!-- button#retreieve[type="button"][onclick="retrieve()"]{검색} -->
+    <button id="retreieve" type="button" onclick="retrieve()">검색</button>
+
+    <script>
+        let item = document.getElementById("item");
+        let count = document.getElementById("count");
+
+        function store() {
+            if (!window.sessionStorage) {
+                alert("세션 스토리지를 지원하지 않습니다.");
+                return 0;
+            }
+            sessionStorage.setItem(item.value, count.value);
+            updateDisplay();
+
+            //다음 이력을 위해 입력창 초기화
+            item.value = "";
+            count.value = "";
+        }
+
+        function retrieve() {
+            let val = sessionStorage.getItem(item.value);
+            if (val == null) {
+                alert(item.value + "는 구입 리스트에 없습니다.");
+            }
+            else {
+                count.value = val;
+            }
+        }
+
+        //여기서 키는 인덱스 번호가 아닌 키이름이다.
+        function editItem(key) {
+            let currentVal = sessionStorage.getItem(key);
+            let newVal = prompt(key + "의 개수를 수정해주세요: ", currentVal);
+
+            if (newVal !== null && newVal.trim() !== "") {
+                sessionStorage.setItem(key, newVal);
+                updateDisplay();
+            }
+
+
+        }
+
+        function deleteItem(key) {
+            if (confirm(key + "품목을 삭제하시겠습니까?")) {
+                sessionStorage.removeItem(key);
+                // sessionStorage.removeItem(sessionStorage.key(key));
+                updateDisplay();
+
+            }
+
+        }
+
+        function updateDisplay() {
+            const wishlist = document.getElementById("wishlist");
+            let html = "";
+            if (sessionStorage.length === 0) {
+                wishlist.innerHTML = "장바구니가 비어 있습니다.";
+                return;
+            }
+
+            for (let i = 0; i < sessionStorage.length; i++) {
+                let key = sessionStorage.key(i);
+                let val = sessionStorage.getItem(key);
+
+                // 1행: Live Server 전용 키이거나 내부용 키인 경우 건너뛰기
+                if (key === "IsThisFirstTime_Log_From_LiveServer") continue;
+
+                html += "<div style='margin-bottom: 5px;'>";
+                html += key + " : " + val + "개 ";
+                // 버튼에 함수 실행 명령과 키 이름 전달
+                html += "<button type='button' onclick=\"editItem('" + key + "')\">수정</button> ";
+                html += "<button type='button' onclick=\"deleteItem('" + key + "')\">삭제</button>";
+                html += "</div>";
+            }
+            // 만약 걸러내고 나서 표시할 품목이 하나도 없을 때 처리
+            if (html === "") {
+                wishlist.innerHTML = "장바구니가 비어 있습니다.";
+            } else {
+                wishlist.innerHTML = html;
+            }
+        }
+
+        window, addEventListener("DOMContentLoaded", function () {
+            updateDisplay();
+        });
+
+    </script>
+
+</body>
+
+</html>

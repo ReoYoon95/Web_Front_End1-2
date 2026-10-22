@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h3>장바구니 저장/검색</h3>
+    <hr>
+    품목명 : <input type="text" id="item">
+    개수 : <input type="text" id="count">
+    <button id="save" type="button" onclick="store()">
+        저장
+    </button>
+
+    <!-- button#retreieve[type="button"][onclick="retrieve()"]{검색} -->
+    <button id="retreieve" type="button" onclick="retrieve()">검색</button>
+
+    <script>
+        let item = document.getElementById("item");
+        let count = document.getElementById("count");
+
+        function store() {
+            if (!window.sessionStorage) {
+                alert("세션 스토리지를 지원하지 않습니다.");
+                return 0;
+            }
+            sessionStorage.setItem(item.value, count.value);
+        }
+
+        function retrieve() {
+            let val = sessionStorage.getItem(item.value);
+            if (val == null) {
+                alert(item.value + "는 구입 리스트에 없습니다.");
+            }
+            else {
+                count.value = val;
+            }
+        }
+    </script>
+
+</body>
+
+</html>
