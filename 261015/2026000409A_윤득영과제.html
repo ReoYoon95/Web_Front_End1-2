@@ -1,27 +1,63 @@
 <!DOCTYPE html>
 <html lang="ko">
+
 <head>
     <meta charset="UTF-8">
     <title>동적 회원가입 폼 과제</title>
     <style>
-        body { font-family: 'Malgun Gothic', sans-serif; padding: 30px; }
-        .form-box { border: 1px solid #ccc; padding: 20px; width: 400px; border-radius: 8px; }
-        .form-group { margin-bottom: 15px; }
-        label { display: inline-block; width: 120px; font-weight: bold; }
-        input { padding: 5px; width: 200px; }
-        .msg { font-size: 12px; margin-left: 125px; margin-top: 5px; height: 15px; }
-        button { 
-            padding: 10px 20px; background-color: #555; color: white; 
-            border: none; border-radius: 4px; cursor: pointer; 
-            margin-left: 125px; margin-top: 10px; transition: 0.2s; 
+        body {
+            font-family: 'Malgun Gothic', sans-serif;
+            padding: 30px;
+        }
+
+        .form-box {
+            border: 1px solid #ccc;
+            padding: 20px;
+            width: 400px;
+            border-radius: 8px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: inline-block;
+            width: 120px;
+            font-weight: bold;
+        }
+
+        input {
+            padding: 5px;
+            width: 200px;
+        }
+
+        .msg {
+            font-size: 12px;
+            margin-left: 125px;
+            margin-top: 5px;
+            height: 15px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #555;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-left: 125px;
+            margin-top: 10px;
+            transition: 0.2s;
         }
     </style>
 </head>
+
 <body>
 
     <div class="form-box">
         <h2>회원가입</h2>
-        
+
         <div class="form-group">
             <label for="userid">아이디:</label>
             <input type="text" id="userid" placeholder="아이디 입력">
@@ -46,12 +82,108 @@
     </div>
 
     <script>
-        // 여기에 자바스크립트 코드를 작성하여 과제를 완성하세요!
-        // 1. 필요한 DOM 객체를 가져옵니다. (document.getElementById 사용)
-        
-        // 2. 각 객체에 요구사항에 맞는 이벤트를 연결합니다. (addEventListener 사용)
+
+        //아이디 관련 돔 요소
+        const userIdInput = document.getElementById('userid');
+        const guideMsg = document.getElementById('id-msg');
+
+        // 비밀번호 관련 돔 요소
+        const pwInput = document.getElementById('userpw');
+        const pwConfirmInput = document.getElementById('userpw-check');
+        const pwGuideMsg = document.getElementById('pw-msg');
+        //버튼 관련 돔 요소
+        const joinBtn = document.getElementById('submit-btn');
+
+
+        //에드 이벤트 리스너 -> 익명함수와 기명함수 방식이 있고, 하단은 익명함수방식.
+        // 요소.addEventListener('이벤트종류', 실행할함수, 옵션);
+        // 두 방식에 익숙해지기 위해 둘 다 사용.
+
+
+
+        //비밀번호 검증 함수
+        function isRight() {
+            //공백입력방지를 위한 trim추가
+            const passwordValue = pwInput.value.trim();
+            const confirmValue = pwConfirmInput.value.trim();
+
+            //예외처리
+            if (confirmValue === "") {
+                pwGuideMsg.textContent = "빈칸을 입력할 수 없습니다.";
+                pwGuideMsg.style.color = "red";
+                return;
+            }
+
+            //비밀번호값과 확인값이 같을떄
+            if (passwordValue === confirmValue) {
+                pwGuideMsg.textContent = "비밀번호가 일치합니다.";
+                pwGuideMsg.style.color = "blue";
+            }
+
+            //틀릴때
+            else {
+                pwGuideMsg.textContent = "비밀번호가 일치하지 않습니다.";
+                pwGuideMsg.style.color = "red";
+            }
+
+        }
+
+
+        //버튼 마우스 클릭 색상 변경
+        function handleMouseOver() {
+            joinBtn.style.backgroundColor = "dodgerblue";
+        }
+
+
+        function handleMouseOut() {
+            joinBtn.style.backgroundColor = "#555";
+        }
+
+
+        //버튼 작동 함수.
+        //중복검증은 불가능하기에 빼고, 여러 조건 예외처리.
+        function handleJoinClick() {
+            //아이디 비밀번호 빈칸일떄
+            if (userIdInput.value === "" && pwInput.value === "") {
+                alert("아이디와 비밀번호를 모두 입력해 주세요.");
+            }
+
+            //아이디만 빈칸일때
+            else if (userIdInput.value === "") {
+                alert("아이디를 입력해 주세요.");
+            }
+
+            //비밀번호, 비밀번호확인칸 빈칸일떄 
+            else if (pwInput.value === "" || pwConfirmInput.value === "") {
+                alert("비밀번호를 입력해 주세요.");
+            }
+
+            //모두 충족했을떄
+            else {
+                alert("가입을 환영합니다!");
+            }
+        }
+
+        //익명함수 방식
+        //마우스에 포커싱이 됬을때와 풀렷을때 가시성 설정 함수.
+        userIdInput.addEventListener('focus', function () {
+            guideMsg.style.visibility = 'visible';
+        });
+
+        userIdInput.addEventListener('blur', function () {
+            guideMsg.style.visibility = 'hidden';
+        });
+
+        //input은 입력할때마다 함수실행되도록 , keyup은 키를 뗏을때마다 실행되도록 하는 방식.
+        pwConfirmInput.addEventListener('input', isRight);
+
+        //가입 버튼에 mouseover, moseout, click 이벤트를 작동하게 등록..
+        joinBtn.addEventListener('mouseover', handleMouseOver);
+        joinBtn.addEventListener('mouseout', handleMouseOut);
+        joinBtn.addEventListener('click', handleJoinClick);
 
     </script>
 
 </body>
+
 </html>
