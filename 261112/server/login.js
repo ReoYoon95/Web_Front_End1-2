@@ -17,6 +17,7 @@ password: '1234',
 // 로그인 엔드포인트
 app.post('/login', (req, res) => {
     const { id, password } = req.body;
+    // const id = req.body.id; const password = req.body.password; 두 줄을 한 줄로 줄여 쓴 문법.
     
     console.log(`로그인 요청 들어옴! 아이디: ${id}, 비밀번호: ${password}`);
 
