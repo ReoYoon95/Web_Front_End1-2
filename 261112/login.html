@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>로그인 실습</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 100px;
+        }
+        .login-box {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 250px;
+        }
+        input, button {
+            padding: 8px;
+            font-size: 1rem;
+        }
+        #result-msg {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>로그인</h2>
+    <div class="login-box">
+        <!-- 1. 아이디, 비밀번호 입력창 및 버튼 -->
+        <input type="text" id="user-id" placeholder="아이디">
+        <input type="password" id="user-pw" placeholder="비밀번호">
+        <button id="login-btn">로그인</button>
+    </div>
+
+    <!-- 2. 서버 응답 결과("로그인 성공!" 등)가 표시될 공간 -->
+    <p id="result-msg"></p>
+
+    <script>
+        // DOM 요소 연결
+        const idInput = document.getElementById("user-id");
+        const pwInput = document.getElementById("user-pw");
+        const loginBtn = document.getElementById("login-btn");
+        const resultMsg = document.getElementById("result-msg");
+
+        // 로그인 버튼 클릭 시 실행할 비동기 함수
+        async function handleLogin() {
+            try {
+                // 입력창에 적힌 값 가져오기 (.value 사용)
+                const inputId = idInput.value;
+                const inputPw = pwInput.value;
+
+                // 내 로컬 Node.js 서버(3001번 포트)의 /login 주소로 POST 요청 보내기
+                const response = await fetch("http://localhost:3001/login", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    // 서버의 req.body로 들어갈 데이터 포장
+                    body: JSON.stringify({
+                        id: inputId,
+                        password: inputPw
+                    })
+                });
+
+                // 서버가 보내준 응답 JSON({ success: ..., message: ... }) 언박싱
+                const data = await response.json();
+
+                // 화면에 서버가 보낸 메시지 출력
+                resultMsg.innerText = data.message;
+
+                // 성공/실패 여부에 따라 글자 색깔 변경
+                if (data.success) {
+                    resultMsg.style.color = "green";
+                } else {
+                    resultMsg.style.color = "red";
+                }
+
+            } catch (error) {
+                resultMsg.innerText = "서버와 연결할 수 없습니다.";
+                resultMsg.style.color = "red";
+                console.error("에러 발생:", error);
+            }
+        }
+
+        // 로그인 버튼에 클릭 이벤트 연결
+        loginBtn.addEventListener("click", handleLogin);
+    </script>
+
+</body>
+</html>

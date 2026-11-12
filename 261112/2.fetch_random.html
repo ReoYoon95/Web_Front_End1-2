@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>랜덤 명언 가져오기</title>
+    <style>
+        /* 화면을 이미지처럼 가운데 정렬하기 위한 간단한 스타일 */
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            text-align: center;
+            font-family: sans-serif;
+        }
+
+        #quote {
+            font-size: 1.5rem;
+            font-style: italic;
+            margin-bottom: 20px;
+            max-width: 600px;
+        }
+
+        #author {
+            color: gray;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <p id="quote">명언을 불러오는 중...</p>
+    <p id="author"></p>
+
+    <button id="refresh-btn">새로고침</button>
+
+    <script>
+        const quoteElement = document.getElementById("quote");
+        const authorElement = document.getElementById("author");
+        const refreshBtn = document.getElementById("refresh-btn");
+
+        async function getRealData() {
+            try {
+                const response = await fetch("https://api.quotable.io/random");
+
+                const data = await response.json();
+
+                console.log(`받은 데이터 : ${data}`);
+                console.log(`명언 : ${data.content}`);
+                console.log(`작가 : ${data.author}`);
+
+                quoteElement.innerText = data.content;
+                authorElement.innerText = data.author;
+
+            }
+            catch (error) {
+                quoteElement.innerText = "명언을 불러오는데 실패했습니다.";
+                console.error("에러발생: ", error);
+            }
+        }
+
+        refreshBtn.addEventListener("click", getRealData);
+
+        getRealData();
+
+    </script>
+</body>
+
+</html>
