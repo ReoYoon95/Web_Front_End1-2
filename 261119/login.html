@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>로그인 실습</title>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+</head>
+
+<body>
+    <div class="login-box">
+        <h2>로그인</h2>
+        <input type="text" name="" id="userId"><br>
+        <input type="password" name="" id="userPw"><br>
+        <button onclick="handleLogin()">로그인</button>
+        <div id="message"></div>
+    </div>
+
+    <script>
+        async function handleLogin() {
+            const userId = document.getElementById("userId").value;
+            const userPw = document.getElementById("userPw").value;
+            const messageDiv = document.getElementById("message");
+
+            try {
+                const response = await axios.post('http://127.0.0.1:3001/login', {
+                    id: userId,
+                    password: userPw
+                });
+                messageDiv.innerText = response.data.message;
+            }
+
+            catch (error) {
+                if (error.response) {
+                    messageDiv.innerText = error.response.data.message;
+                }
+                else {
+                    message.innerText = "서버와 연결할 수 없습니다.";
+                }
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>myChart</title>
+    <!-- <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script> -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+</head>
+
+<body>
+
+    <div style="width: 500px;">
+        <canvas id="myChart"></canvas>
+    </div>
+    <script>
+
+
+        let chart_config = {
+            type: "bar",
+            data: {
+                labels: ["Red", "Blue", "Yellow", "Green", "Purple", "Orange"],
+                datasets: [{
+                    label: "# of Votes",
+                    data: [12, 19, 3, 5, 2, 3],
+                    borderWidth: 1,
+                    backgroundColor: [
+                        'rgba(255, 0, 0, 0.3)', //Red
+                        'rgba(0, 0, 255, 0.3)', //Blue
+                        'rgba(255, 205, 86, 0.3)', //Yellow
+                        'rgba(0, 255, 0, 0.3)', //Green   
+                        'rgba(128, 0, 128, 0.3)', //Purple
+                        'rgba(255, 69, 0, 0.3)' // Orange
+                    ]
+                }]
+            },
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        }
+
+        const ctx = document.getElementById('myChart');
+        const chart = new Chart(ctx, chart_config);
+
+    </script>
+
+</body>
+
+</html>

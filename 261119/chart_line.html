@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>myChart</title>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+</head>
+
+<body>
+    <div class="chartValue">
+        <h2>실시간 데이터 차트</h2>
+        <input type="text" name="" id="chartId"><br>
+        <button onclick="addValue()">입력값 추가</button>
+        <button onclick="fetchAndAddData()">랜덤 데이터 추가 갱신</button>
+        <div id="message"></div>
+    </div>
+
+    <div style="width: 500px;">
+        <canvas id="myChart"></canvas>
+    </div>
+
+    <script>
+        let chart_config = {
+            type: "line",
+            data: {
+                labels: [1, 2, 3, 4, 5, 6, 7],
+                datasets: [{
+                    label: "My Dataset",
+                    data: [65, 59, 80, 81, 56, 55, 40],
+                    fill: true,
+                    borderColor: "rgb(75, 192, 192)",
+                    tension: 0.1
+                }]
+            },
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        }
+
+        const ctx = document.getElementById('myChart');
+        const chart = new Chart(ctx, chart_config);
+
+        const labelsArray = chart_config.data.labels;
+        const lastLabel = labelsArray[labelsArray.length - 1]; // 7이 꺼내짐 (만약 배열이 비어있다면 0으로 처리)
+
+        const nextLabel = (lastLabel !== undefined ? Number(lastLabel) : 0) + 1; // 7 + 1 = 8
+
+        function updateChartData(value, label) {
+            if (chart_config.data.datasets[0].data.length >= 7) {
+                //shift는 맨앞것을 제거하고 나머지를 한칸식 당기는 함수.
+                chart_config.data.datasets[0].data.shift();
+                chart_config.data.labels.shift();
+            }
+
+            chart_config.data.datasets[0].data.push(value);
+            chart_config.data.labels.push(label);
+
+            chart.update();
+        }
+
+        async function fetchAndAddData() {
+            const messageDiv = document.getElementById("message");
+
+            try {
+                const response = await axios.get('http://127.0.0.1:3001/api/data')
+
+                const { value } = response.data;
+
+                const labelsArray = chart_config.data.labels;
+                const lastLabel = labelsArray[labelsArray.length - 1];
+                const nextLabel = (lastLabel !== undefined ? Number(lastLabel) : 0) + 1;
+
+                updateChartData(value, nextLabel);
+                messageDiv.innerText = `수신 성공 -> 시간: ${nextLabel}, 값: ${value}`;
+            }
+            catch (error) {
+                messageDiv.innerText = "서버와 연결할 수 없습니다.";
+
+            }
+        }
+
+        // 버튼 클릭 시 입력값을 서버로 보내고 [마지막 라벨 + 1]과 함께 차트에 추가하는 함수
+        async function addValue() {
+            const inputElement = document.getElementById("chartId");
+            const chartValue = inputElement.value;
+            const messageDiv = document.getElementById("message");
+
+            try {
+                // ① 백엔드의 POST '/api/data'로 입력한 숫자 전송
+                const response = await axios.post('http://127.0.0.1:3001/api/data', {
+                    chartVal: chartValue
+                });
+
+                // ② 현재 labels 배열의 맨 마지막 번호를 꺼내서 + 1 계산
+                const labelsArray = chart_config.data.labels;
+                const lastLabel = labelsArray[labelsArray.length - 1];
+                const nextLabel = (lastLabel !== undefined ? Number(lastLabel) : 0) + 1;
+
+                // ③ 서버가 돌려준 숫자(response.data.value)와 계산된 라벨(nextLabel)로 차트 갱신
+                updateChartData(response.data.value, nextLabel);
+
+                messageDiv.innerText = response.data.message;
+                inputElement.value = ''; // 다음 입력을 위해 입력창 비우기
+            }
+            catch (error) {
+                if (error.response) {
+                    messageDiv.innerText = error.response.data.message;
+                }
+                else {
+                    messageDiv.innerText = "서버와 연결할 수 없습니다.";
+                }
+            }
+        }
+
+    </script>
+
+</body>
+
+</html>
