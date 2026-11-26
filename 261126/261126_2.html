@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Swiper demo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1" />
+    <!-- Link Swiper's CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@14.0.1/swiper-bundle.min.css" />
+
+    <!-- Demo styles -->
+    <style>
+        html,
+        body {
+            position: relative;
+            height: 100%;
+        }
+
+        body {
+            background: #000;
+            font-family:
+                Helvetica Neue,
+                Helvetica,
+                Arial,
+                sans-serif;
+            font-size: 14px;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .swiper {
+            width: 600px;
+            height: 300px;
+        }
+
+        .swiper-slide {
+            text-align: center;
+            font-size: 18px;
+            background: #444;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .swiper-slide img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .thumbSwiper .swiper-slide {
+            width: 50px !important;
+            height: 50px !important;
+            display: flex;
+        }
+
+        .thumbSwiper .swiper-slide img {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            /* 이미지 비율 유지 + 잘림 */
+        }
+
+        /* 현재 활성화된(선택된) 썸네일만 선명하게 표시 */
+        .thumbSwiper .swiper-slide-thumb-active {
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Swiper -->
+    <div class="swiper mySwiper">
+        <div class="swiper-wrapper">
+            <div class="swiper-slide"><img src="실습이미지/img1.jpg"></div>
+            <div class="swiper-slide"><img src="실습이미지/img2.jpg"></div>
+            <div class="swiper-slide">Slide 3</div>
+            <div class="swiper-slide">Slide 4</div>
+            <div class="swiper-slide">Slide 5</div>
+            <div class="swiper-slide">Slide 6</div>
+            <div class="swiper-slide">Slide 7</div>
+            <div class="swiper-slide">Slide 8</div>
+            <div class="swiper-slide">Slide 9</div>
+        </div>
+
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-pagination"></div>
+    </div>
+    <div class="swiper thumbSwiper">
+        <div class="swiper-wrapper">
+            <div class="swiper-slide"><img src="실습이미지/img1_thumb.jpg"></div>
+            <div class="swiper-slide"><img src="실습이미지/img2_thumb.jpg"></div>
+            <div class="swiper-slide"><img src="실습이미지/img3_thumb.jpg"></div>
+        </div>
+    </div>
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@14.0.1/swiper-bundle.min.js"></script>
+
+    <!-- Initialize Swiper -->
+    <script>
+        // 1. 썸네일 슬라이더 객체를 먼저 생성합니다. (반드시 메인보다 먼저 선언해야 합니다)
+        var thumbSwiper = new Swiper('.thumbSwiper', {
+            // 한 화면에 보여줄 썸네일 개수 (자동 크기 계산 시 'auto' 또는 숫자 지정)
+            slidesPerView: 3,
+            // 썸네일 이미지 사이의 간격(px)
+            spaceBetween: 10,
+            // 썸네일 진행 상태를 실시간으로 추적하여 메인 슬라이더와 동기화
+            watchSlidesProgress: true,
+        });
+
+        var swiper = new Swiper('.mySwiper', {
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev'
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true
+            },
+            direction: 'vertical',
+            autoplay: {
+                delay: 3000,
+                disableOnInteraction: false
+            },
+            loop: true,
+            speed: 500,
+
+            thumbs: {
+                swiper: thumbSwiper
+            },
+            // 1. 페이드(Fade) 효과: 슬라이드가 옆으로 밀리지 않고 제자리에서 서서히 겹치며 전환됩니다.
+            effect: 'fade',
+            fadeEffect: {
+                // true로 설정하면 이전 슬라이드가 투명해지면서 동시에 다음 슬라이드가 선명해집니다.
+                // (false면 이전 슬라이드가 뒤에 남아 비쳐 보일 수 있어 보통 true를 권장합니다.)
+                crossFade: true
+            }
+
+            // 2. 커버플로우(Coverflow) 효과: 앨범 자켓을 넘기는 것처럼 양옆 슬라이드가 3D로 기울어져 보입니다.
+            // effect: 'coverflow',
+            // coverflowEffect: {
+            //     rotate: 30,          // 양옆 슬라이드가 Y축으로 회전하는 각도 (단위: deg)
+            //     slideShadows: false  // ⚠️ 원본 코드의 'flase' 오타 수정! (슬라이드 3D 그림자 표시 여부)
+            // }
+
+            // 3. 큐브(Cube) 효과: 정육면체 상자가 회전하듯 3D 입체 면으로 슬라이드가 전환됩니다.
+            // effect: 'cube'
+
+
+        });
+    </script>
+</body>
+
+</html>
