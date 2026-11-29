@@ -52,7 +52,7 @@
         //여기서 키는 인덱스 번호가 아닌 키이름이다.
         function editItem(key) {
             let currentVal = sessionStorage.getItem(key);
-            let newVal = prompt(key + "의 개수를 수정해주세요: ", currentVal);
+            let newVal = prompt(key + "의 개수를 수정해주세요. 현재값:", currentVal);
 
             if (newVal !== null && newVal.trim() !== "") {
                 sessionStorage.setItem(key, newVal);
