@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>계산기</title>
+    <script src="../jquery-4.0.0.min.js"></script>
+
+</head>
+
+<body>
+    <button>Toggle Show</button>
+    <div class="page">
+        <h1>인덕대학교</h1>
+        <p>안녕하세요. 컴퓨터소프트웨어학과입니다.</p>
+    </div>
+
+    <script>
+        $(document).ready(function () {
+            $("button").click(function () {
+                $(".page").fadeToggle("slow");
+            })
+        })
+
+    </script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>계산기</title>
+    <script src="../jquery-4.0.0.min.js"></script>
+
+</head>
+
+<body>
+    <script type="text/javascript">
+
+        function add() {
+            //     var a = document.getElementById("op1").value;
+            //     var b = document.getElementById("op2").value;
+
+            //     document.getElementById("result").value =
+            //         parseInt(a) + parseInt(b);
+
+            let a = $("#op1").val();
+            let b = $("#op2").val();
+            $("#result").val(parseInt(a) + parseInt(b));
+
+        }
+
+        $(document).ready(function () {
+            $("#calc").click(function () {
+                add();
+            })
+        })
+
+
+    </script>
+
+    <form>
+        <input type="text" id="op1" size="2">+
+        <input type="text" id="op2" size="2">
+
+        <input id="calc" type="button" value="=" onclick="add();">
+        <input type="text" id="result" size="2">
+
+    </form>
+</body>
+
+</html>

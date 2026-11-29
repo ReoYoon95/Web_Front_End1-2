@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Swiper demo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1" />
+    <!-- Link Swiper's CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@14.0.1/swiper-bundle.min.css" />
+
+    <!-- Demo styles -->
+    <style>
+        html,
+        body {
+            position: relative;
+            height: 100%;
+        }
+
+        body {
+            background: #000;
+            font-family:
+                Helvetica Neue,
+                Helvetica,
+                Arial,
+                sans-serif;
+            font-size: 14px;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .swiper {
+            width: 600px;
+            height: 300px;
+        }
+
+        .swiper-slide {
+            text-align: center;
+            font-size: 18px;
+            background: #444;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .swiper-slide img {
+            display: block;
+            width: 70%;
+            height: 70%;
+            object-fit: cover;
+        }
+
+        .thumbSwiper .swiper-slide {
+            width: 50px !important;
+            height: 50px !important;
+            display: flex;
+        }
+
+        .thumbSwiper .swiper-slide img {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            /* 이미지 비율 유지 + 잘림 */
+        }
+
+        /* 현재 활성화된(선택된) 썸네일만 선명하게 표시 */
+        .thumbSwiper .swiper-slide-thumb-active {
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Swiper -->
+    <div class="swiper mySwiper">
+        <div class="swiper-wrapper">
+            <!-- <div class="swiper-slide"><img src="실습이미지/img1.jpg"></div>
+            <div class="swiper-slide"><img src="실습이미지/img2.jpg"></div>
+            <div class="swiper-slide">Slide 3</div>
+            <div class="swiper-slide">Slide 4</div>
+            <div class="swiper-slide">Slide 5</div>
+            <div class="swiper-slide">Slide 6</div>
+            <div class="swiper-slide">Slide 7</div>
+            <div class="swiper-slide">Slide 8</div>
+            <div class="swiper-slide">Slide 9</div> -->
+        </div>
+
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-pagination"></div>
+    </div>
+
+
+    <!-- Axios CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@14.0.1/swiper-bundle.min.js"></script>
+
+    <!-- Initialize Swiper -->
+    <script>
+
+        async function getData() {
+            try {
+                const response = await axios.get('https://jsonplaceholder.typicode.com/photos?_limit=10'); console.log("성공! ", response.data);
+
+                const swiperWrapper = document.querySelector('.swiper-wrapper');
+
+                for (let i = 0; i < response.data.length; i++) {
+                    console.log(`${i} : ${response.data[i].url}`);
+
+                    swiperWrapper.innerHTML += `
+                    <div class="swiper-slide">
+                        <img src="${response.data[i].url}">
+                        <p>${response.data[i].title}</p>
+                    </div>
+                    `;
+                }
+                var swiper = new Swiper('.mySwiper', {
+                    navigation: {
+                        nextEl: '.swiper-button-next',
+                        prevEl: '.swiper-button-prev'
+                    },
+                    pagination: {
+                        el: '.swiper-pagination',
+                        clickable: true
+                    },
+                    autoplay: {
+                        delay: 3000,
+                        disableOnInteraction: false
+                    },
+                    loop: true,
+                    speed: 500,
+                });
+            }
+
+            catch (error) {
+                console.log("통신 실패 : ", error.message);
+                alert("데이터 통신 에러");
+            }
+        }
+        getData();
+    </script>
+</body>
+
+</html>

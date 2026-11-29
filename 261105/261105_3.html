@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery Basic</title>
+    <script src="../jquery-4.0.0.min.js"></script>
+    <script>
+        $(document).ready(function () {
+
+            $("img").attr({
+                alt: "jQuery 테스트",
+                src: "cat.jpg",
+                width: function (index) {
+                    return (index + 1) * 100;
+                }
+
+
+                // $("img").attr("alt", "jQuery 테스트");
+                // $("img").attr("src", "cat.jpg");
+                // $("img").attr("width", "100");
+
+            })
+        })
+
+    </script>
+</head>
+
+<body>
+    <img src="" alt="">
+    <img src="" alt="">
+    <img src="" alt="">
+
+</body>
+
+</html>

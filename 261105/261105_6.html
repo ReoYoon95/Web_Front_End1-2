@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery Basic</title>
+    <script src="../jquery-4.0.0.min.js"></script>
+    <script>
+        $(document).ready(function () {
+
+        });
+
+    </script>
+</head>
+
+<body>
+    <h2 id="title">안녕하세요</h2>
+    <button id="domBtn">Dom Api로 변경</button>
+    <button id="jqBtn">jQuery로 변경</button>
+    <script src="../jquery-4.0.0.min.js"></script>
+    <script>
+        document.getElementById("domBtn").addEventListener("click", function () {
+            const title = document.getElementById("title");
+            title.textContent = "Dom API로 변경 완료!";
+            title.style.color = "blue";
+        })
+
+        document.getElementById("jqBtn").addEventListener("click", function () {
+            $("#title").text("jQuery로 변경 완료!").css("color", "red");
+        })
+    </script>
+</body>
+
+</html>
