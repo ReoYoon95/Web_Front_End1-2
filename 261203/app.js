@@ -1,6 +1,7 @@
 // API에서 받아온 전체 코인 목록을 담아둘 배열
 let allCoins = [];
 let coinSwiper = null;
+let currentFilter = 'all'; // 현재 선택된 필터 ('all', 'plus', 'minus')
 
 // CoinGecko 무료 공개 API 주소 (원화 기준 시가총액 상위 10개)
 const API_URL = 'https://api.coingecko.com/api/v3/coins/markets?vs_currency=krw&order=market_cap_desc&per_page=10&page=1';
@@ -16,6 +17,15 @@ $(document).ready(function () {
 
   // 검색창에 글자 입력할 때마다 실시간 필터링
   $('#search-input').on('keyup', function () {
+    renderCoinList();
+  });
+
+  // 필터 버튼 클릭 시 필터 변경. 상태값은 (전체 / 상승 / 하락)
+  $('.filter-btn').on('click', function () {
+    $('.filter-btn').removeClass('active');
+    $(this).addClass('active');
+
+    currentFilter = $(this).data('filter');
     renderCoinList();
   });
 });
@@ -98,15 +108,25 @@ function makeTopSlider(topCoins) {
   });
 }
 
-
 function renderCoinList() {
   const keyword = $('#search-input').val().trim().toLowerCase();
 
-  // 필터링
+  // 필터링 (검색어 조건 + 상승/하락 필터 조건)
   const filteredCoins = allCoins.filter(function (coin) {
     const nameMatch = coin.name.toLowerCase().includes(keyword);
     const symbolMatch = coin.symbol.toLowerCase().includes(keyword);
-    return nameMatch || symbolMatch;
+    const isKeywordMatch = nameMatch || symbolMatch;
+
+    const rate = coin.price_change_percentage_24h || 0;
+    let isFilterMatch = true;
+
+    if (currentFilter === 'plus') {
+      isFilterMatch = rate >= 0;
+    } else if (currentFilter === 'minus') {
+      isFilterMatch = rate < 0;
+    }
+
+    return isKeywordMatch && isFilterMatch;
   });
 
   const $tbody = $('#coin-tbody');
