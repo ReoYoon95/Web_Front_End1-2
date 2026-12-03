@@ -1,10 +1,9 @@
 // API에서 받아온 전체 코인 목록을 담아둘 배열
 let allCoins = [];
 let coinSwiper = null;
-let currentFilter = 'all'; // 현재 선택된 필터 ('all', 'plus', 'minus')
+let currentFilter = 'all'; // 필터기본값 ('all', 'plus', 'minus')
+let currentCurrency = 'krw';
 
-// CoinGecko 무료 공개 API 주소 (원화 기준 시가총액 상위 10개)
-const API_URL = 'https://api.coingecko.com/api/v3/coins/markets?vs_currency=krw&order=market_cap_desc&per_page=10&page=1';
 
 // 페이지 열리면 바로 실행
 $(document).ready(function () {
@@ -12,6 +11,20 @@ $(document).ready(function () {
 
   // 새로고침 버튼 클릭 시 다시 불러오기
   $('#refresh-btn').on('click', function () {
+    getCoinData();
+  });
+
+  // 통화 전환 버튼
+  $('#currency-btn').on('click', function () {
+    if (currentCurrency === 'krw') {
+      currentCurrency = 'usd';
+      $(this).text('💱 KRW(₩)로 보기');
+      $('#price-header').text('현재가 (USD)');
+    } else {
+      currentCurrency = 'krw';
+      $(this).text('💱 USD($)로 보기');
+      $('#price-header').text('현재가 (KRW)');
+    }
     getCoinData();
   });
 
@@ -32,12 +45,14 @@ $(document).ready(function () {
 
 // 실시간 코드 조회함수
 async function getCoinData() {
+    const apiUrl = `https://api.coingecko.com/api/v3/coins/markets?vs_currency=${currentCurrency}&order=market_cap_desc&per_page=10&page=1`;
+
   try {
     // 데이터 불러오는 동안 로딩 문구 표시
     $('#main-content').hide();
     $('#status-box').text('⏳ 실시간 코인 시세를 불러오는 중입니다...').show();
 
-    const response = await axios.get(API_URL);
+    const response = await axios.get(apiUrl);
     allCoins = response.data;
 
     // 로딩 성공 시 안내 문구 숨기고 리스트 영역 보여주기
@@ -53,6 +68,15 @@ async function getCoinData() {
     console.error('데이터 조회 실패:', error);
     $('#main-content').hide();
     $('#status-box').text('⚠️ 시세를 불러오지 못했습니다. (잠시 후 새로고침을 눌러주세요)').show();
+  }
+}
+
+// 단위설정
+function formatPrice(price) {
+  if (currentCurrency === 'krw') {
+    return '₩' + Math.round(price).toLocaleString();
+  } else {
+    return '$' + price.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
 }
 
@@ -72,7 +96,7 @@ function makeTopSlider(topCoins) {
           <img src="${coin.image}" alt="${coin.name}">
           <div>
             <strong>${coin.name} (${coin.symbol.toUpperCase()})</strong>
-            <div class="slide-price">₩${coin.current_price.toLocaleString()}</div>
+            <div class="slide-price">${formatPrice(coin.current_price)}</div>
           </div>
         </div>
         <div class="${rateClass}">${rateSign}${rate.toFixed(2)}%</div>
@@ -100,10 +124,6 @@ function makeTopSlider(topCoins) {
     pagination: {
       el: '.swiper-pagination',
       clickable: true
-    },
-    navigation: {
-      nextEl: '.swiper-button-next',
-      prevEl: '.swiper-button-prev'
     }
   });
 }
@@ -151,7 +171,7 @@ function renderCoinList() {
             <span>${coin.name} <small style="color:#666;">(${coin.symbol.toUpperCase()})</small></span>
           </div>
         </td>
-        <td><strong>₩${coin.current_price.toLocaleString()}</strong></td>
+        <td><strong>${formatPrice(coin.current_price)}</strong></td>
         <td class="${rateClass}">${rateSign}${rate.toFixed(2)}%</td>
       </tr>
     `;

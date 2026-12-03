@@ -50,6 +50,11 @@ body {
   background-color: #f9fafb;
 }
 
+.header-actions {
+  display: flex;
+  gap: 8px;
+}
+
 /* 상단 인기 코인 슬라이더 영역 */
 .slider-section {
   margin-bottom: 20px;
