@@ -203,3 +203,20 @@ body {
   color: #2563eb;
   font-weight: bold;
 }
+
+/* 차트 영역 스타일 */
+.chart-panel {
+  margin-bottom: 20px;
+}
+
+.chart-title {
+  font-size: 16px;
+  color: #111;
+  margin-bottom: 14px;
+}
+
+.chart-wrap {
+  position: relative;
+  height: 240px;
+  width: 100%;
+}

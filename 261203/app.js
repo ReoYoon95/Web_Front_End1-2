@@ -1,6 +1,7 @@
 // API에서 받아온 전체 코인 목록을 담아둘 배열
 let allCoins = [];
 let coinSwiper = null;
+let rateChart = null;
 let currentFilter = 'all'; // 필터기본값 ('all', 'plus', 'minus')
 let currentCurrency = 'krw';
 
@@ -59,8 +60,9 @@ async function getCoinData() {
     $('#status-box').hide();
     $('#main-content').show();
 
-    // 상단 슬라이더(상위 5개)와 하단 전체 리스트 그리기
+    // 상단 슬라이더(상위 5개), 차트, 하단 전체 리스트 생성
     makeTopSlider(allCoins.slice(0, 5));
+    makeRateChart(allCoins);
     renderCoinList();
 
   } catch (error) {
@@ -176,5 +178,68 @@ function renderCoinList() {
       </tr>
     `;
     $tbody.append(rowHtml);
+  });
+}
+
+
+function makeRateChart(coins) {
+  const ctx = document.getElementById('rate-chart').getContext('2d');
+
+  // X축 코인 심볼 (BTC, ETH...), Y축 등락률 숫자, 상승 빨강 / 하락 파랑 색상 배열 생성
+  const labels = coins.map(function (coin) {
+    return coin.symbol.toUpperCase();
+  });
+
+  const rates = coins.map(function (coin) {
+    return Number((coin.price_change_percentage_24h || 0).toFixed(2));
+  });
+
+  const barColors = rates.map(function (rate) {
+    return rate >= 0 ? 'rgba(220, 38, 38, 0.8)' : 'rgba(37, 99, 235, 0.8)';
+  });
+
+  // 새로고침 시 기존 차트 초기화
+  if (rateChart) {
+    rateChart.destroy();
+  }
+
+  rateChart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: labels,
+      datasets: [{
+        label: '24시간 등락률 (%)',
+        data: rates,
+        backgroundColor: barColors,
+        borderRadius: 6
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          display: false
+        }
+      },
+      scales: {
+        x: {
+          ticks: {
+            autoSkip: false,
+            maxRotation: 0,
+            font: { size: 11 }
+          }
+        },
+        y: {
+          suggestedMin: -5, 
+          suggestedMax: 5,
+          ticks: {
+            callback: function (value) {
+              return value + '%';
+            }
+          }
+        }
+      }
+    }
   });
 }

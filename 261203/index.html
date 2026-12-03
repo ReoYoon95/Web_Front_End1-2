@@ -12,6 +12,7 @@
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 
 <body>
@@ -51,24 +52,34 @@
         <!-- 로딩 및 에러 상태 안내 문구 -->
         <div id="status-box" class="status-box">실시간 시세 데이터를 불러오는 중입니다...</div>
 
-        <!-- 코인 시세 리스트 -->
-        <div class="panel" id="main-content" style="display: none;">
-            <table class="coin-table">
-                <thead>
-                    <tr>
-                        <th>코인</th>
-                        <th id="price-header">현재가 (KRW)</th>
-                        <th>24시간 변동</th>
-                    </tr>
-                </thead>
-                <tbody id="coin-tbody">
-                    <!-- 이 부분 코인 목록 행 JS에서 반복문으로 생성 -->
-                </tbody>
-            </table>
-        </div>
-    </div>
+        <!-- 차트 및 코인 시세 리스트 -->
+        <div id="main-content" style="display: none;">
+            <!-- 24시간 등락률 막대그래프 -->
+            <div class="panel chart-panel">
+                <h2 class="chart-title">📊 상위 10개 코인 24시간 등락률 (%)</h2>
+                <div class="chart-wrap">
+                    <canvas id="rate-chart"></canvas>
+                </div>
+            </div>
 
-    <script src="./app.js"></script>
+            <!-- 시세 표 -->
+            <div class="panel">
+                <table class="coin-table">
+                    <thead>
+                        <tr>
+                            <th>코인</th>
+                            <th id="price-header">현재가 (KRW)</th>
+                            <th>24시간 변동</th>
+                        </tr>
+                    </thead>
+                    <tbody id="coin-tbody">
+                        <!-- 이 부분 코인 목록 행 JS에서 반복문으로 생성 -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <script src="./app.js"></script>
 </body>
 
 </html>
