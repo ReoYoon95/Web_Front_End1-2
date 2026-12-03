@@ -25,7 +25,7 @@
 
         function store() {
             if (!window.localStorage) {
-                alert("세션 스토리지를 지원하지 않습니다.");
+                alert("로컬 스토리지를 지원하지 않습니다.");
                 return 0;
             }
             localStorage.setItem(item.value, count.value);
