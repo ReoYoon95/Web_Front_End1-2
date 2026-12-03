@@ -1,0 +1,169 @@
+/* 기본 여백 초기화 및 전체 배경 설정 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Malgun Gothic', sans-serif;
+  background-color: #f3f5f8;
+  color: #222;
+  padding: 30px 20px;
+}
+
+/* 화면 가운데 정렬용 전체 틀 */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* 상단 제목과 새로고침 버튼 가로 배치 */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.header h1 {
+  font-size: 24px;
+  color: #111;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: #666;
+  margin-top: 4px;
+}
+
+.btn-outline {
+  background-color: #fff;
+  border: 1px solid #d1d5db;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn-outline:hover {
+  background-color: #f9fafb;
+}
+
+/* 상단 인기 코인 슬라이더 영역 */
+.slider-section {
+  margin-bottom: 20px;
+}
+
+.swiper {
+  width: 100%;
+  padding: 6px 4px 32px;
+}
+
+.swiper-slide {
+  background-color: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 18px 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.slide-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.slide-left img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+}
+
+.slide-price {
+  font-size: 16px;
+  font-weight: bold;
+  margin-top: 4px;
+}
+
+/* 코인 검색창 */
+.control-bar {
+  margin-bottom: 20px;
+}
+
+#search-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  font-size: 14px;
+  background-color: #fff;
+}
+
+/* 로딩 및 에러 안내 박스 */
+.status-box {
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 40px;
+  text-align: center;
+  font-weight: bold;
+  color: #555;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+/* 하단 시세 리스트 표 */
+.panel {
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.coin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.coin-table th {
+  text-align: left;
+  color: #666;
+  padding: 12px 10px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.coin-table td {
+  padding: 14px 10px;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.coin-table tr:hover {
+  background-color: #f9fafb;
+}
+
+.coin-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: bold;
+}
+
+.coin-info img {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+}
+
+/* 상승(+) 빨강, 하락(-) 파랑 색상 강조 */
+.plus {
+  color: #dc2626;
+  font-weight: bold;
+}
+
+.minus {
+  color: #2563eb;
+  font-weight: bold;
+}
