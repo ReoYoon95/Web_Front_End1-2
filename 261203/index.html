@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>실시간 암호화폐 시세 트래커</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="./style.css">
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <!-- 상단 제목 및 새로고침 버튼 -->
+        <div class="header">
+            <div>
+                <h1>🪙 실시간 코인 시세 트래커</h1>
+                <p class="subtitle">CoinGecko API 기반 실시간 암호화폐 시세 조회</p>
+            </div>
+            <button id="refresh-btn" class="btn-outline">🔄 새로고침</button>
+        </div>
+
+        <!-- 슬라이더  -->
+        <div class="slider-section">
+            <div class="swiper mySwiper">
+                <div class="swiper-wrapper" id="top-coin-slider">
+                    <!-- 이 부분 슬라이드 JS에서 나중에 생성예정 -->
+                </div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+
+        <!-- 검색창 -->
+        <div class="control-bar">
+            <input type="text" id="search-input" placeholder="코인 이름 또는 심볼 검색 (예: Bitcoin, BTC)...">
+        </div>
+
+        <!-- 로딩 및 에러 상태 안내 문구 -->
+        <div id="status-box" class="status-box">실시간 시세 데이터를 불러오는 중입니다...</div>
+
+        <!-- 코인 시세 리스트 -->
+        <div class="panel" id="main-content" style="display: none;">
+            <table class="coin-table">
+                <thead>
+                    <tr>
+                        <th>코인</th>
+                        <th>현재가 (KRW)</th>
+                        <th>24시간 변동</th>
+                    </tr>
+                </thead>
+                <tbody id="coin-tbody">
+                    <!-- 이 부분 코인 목록 행 JS에서 반복문으로 생성 -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="./app.js"></script>
+</body>
+
+</html>
