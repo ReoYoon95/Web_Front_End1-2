@@ -1,0 +1,140 @@
+// API에서 받아온 전체 코인 목록을 담아둘 배열
+let allCoins = [];
+let coinSwiper = null;
+
+// CoinGecko 무료 공개 API 주소 (원화 기준 시가총액 상위 10개)
+const API_URL = 'https://api.coingecko.com/api/v3/coins/markets?vs_currency=krw&order=market_cap_desc&per_page=10&page=1';
+
+// 페이지 열리면 바로 실행
+$(document).ready(function () {
+  getCoinData();
+
+  // 새로고침 버튼 클릭 시 다시 불러오기
+  $('#refresh-btn').on('click', function () {
+    getCoinData();
+  });
+
+  // 검색창에 글자 입력할 때마다 실시간 필터링
+  $('#search-input').on('keyup', function () {
+    renderCoinList();
+  });
+});
+
+// 실시간 코드 조회함수
+async function getCoinData() {
+  try {
+    // 데이터 불러오는 동안 로딩 문구 표시
+    $('#main-content').hide();
+    $('#status-box').text('⏳ 실시간 코인 시세를 불러오는 중입니다...').show();
+
+    const response = await axios.get(API_URL);
+    allCoins = response.data;
+
+    // 로딩 성공 시 안내 문구 숨기고 리스트 영역 보여주기
+    $('#status-box').hide();
+    $('#main-content').show();
+
+    // 상단 슬라이더(상위 5개)와 하단 전체 리스트 그리기
+    makeTopSlider(allCoins.slice(0, 5));
+    renderCoinList();
+
+  } catch (error) {
+    // 통신 실패 또는 무료 API 요청 제한 시 에러 안내
+    console.error('데이터 조회 실패:', error);
+    $('#main-content').hide();
+    $('#status-box').text('⚠️ 시세를 불러오지 못했습니다. (잠시 후 새로고침을 눌러주세요)').show();
+  }
+}
+
+// 슬라이더 생성함수
+function makeTopSlider(topCoins) {
+  const $slider = $('#top-coin-slider');
+  $slider.empty();
+
+  topCoins.forEach(function (coin) {
+    const rate = coin.price_change_percentage_24h || 0;
+    const rateClass = rate >= 0 ? 'plus' : 'minus';
+    const rateSign = rate >= 0 ? '+' : '';
+
+    const slideHtml = `
+      <div class="swiper-slide">
+        <div class="slide-left">
+          <img src="${coin.image}" alt="${coin.name}">
+          <div>
+            <strong>${coin.name} (${coin.symbol.toUpperCase()})</strong>
+            <div class="slide-price">₩${coin.current_price.toLocaleString()}</div>
+          </div>
+        </div>
+        <div class="${rateClass}">${rateSign}${rate.toFixed(2)}%</div>
+      </div>
+    `;
+    $slider.append(slideHtml);
+  });
+
+  // 새로고침 시 기존 슬라이더가 겹치지 않게 초기화 후 다시 실행
+  if (coinSwiper) {
+    coinSwiper.destroy(true, true);
+  }
+
+  coinSwiper = new Swiper('.mySwiper', {
+    slidesPerView: 1,
+    spaceBetween: 16,
+    breakpoints: {
+      640: { slidesPerView: 2 },
+      900: { slidesPerView: 3 }
+    },
+    autoplay: {
+      delay: 3000,
+      disableOnInteraction: false
+    },
+    pagination: {
+      el: '.swiper-pagination',
+      clickable: true
+    },
+    navigation: {
+      nextEl: '.swiper-button-next',
+      prevEl: '.swiper-button-prev'
+    }
+  });
+}
+
+
+function renderCoinList() {
+  const keyword = $('#search-input').val().trim().toLowerCase();
+
+  // 필터링
+  const filteredCoins = allCoins.filter(function (coin) {
+    const nameMatch = coin.name.toLowerCase().includes(keyword);
+    const symbolMatch = coin.symbol.toLowerCase().includes(keyword);
+    return nameMatch || symbolMatch;
+  });
+
+  const $tbody = $('#coin-tbody');
+  $tbody.empty();
+
+  if (filteredCoins.length === 0) {
+    $tbody.append('<tr><td colspan="3" style="text-align:center; padding:30px; color:#666;">검색된 코인이 없습니다.</td></tr>');
+    return;
+  }
+
+  // 걸러진 코인 목록을 표(tr)로 만들어 화면에 추가
+  filteredCoins.forEach(function (coin) {
+    const rate = coin.price_change_percentage_24h || 0;
+    const rateClass = rate >= 0 ? 'plus' : 'minus';
+    const rateSign = rate >= 0 ? '+' : '';
+
+    const rowHtml = `
+      <tr>
+        <td>
+          <div class="coin-info">
+            <img src="${coin.image}" alt="${coin.name}">
+            <span>${coin.name} <small style="color:#666;">(${coin.symbol.toUpperCase()})</small></span>
+          </div>
+        </td>
+        <td><strong>₩${coin.current_price.toLocaleString()}</strong></td>
+        <td class="${rateClass}">${rateSign}${rate.toFixed(2)}%</td>
+      </tr>
+    `;
+    $tbody.append(rowHtml);
+  });
+}
